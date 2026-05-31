@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ホリエモンAIベット | 法的情報</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Bebas+Neue&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --surface: #111111;
+    --surface2: #1a1a1a;
+    --border: #2a2a2a;
+    --accent: #ff4500;
+    --accent2: #ff8c00;
+    --text: #e8e8e8;
+    --text-muted: #888;
+    --text-dim: #555;
+    --gold: #c9a84c;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+  }
+
+  /* ── ヘッダー ── */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+    height: 64px;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.1em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .logo span {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    -webkit-text-fill-color: var(--text-muted);
+    vertical-align: super;
+    margin-left: 4px;
+  }
+
+  /* ── タブナビ ── */
+  .tab-nav {
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  .tab-nav::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 1rem 1.6rem;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--text-muted);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+  }
+
+  .tab-btn:hover { color: var(--text); background: var(--surface2); }
+
+  .tab-btn.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+    background: var(--surface2);
+  }
+
+  /* ── コンテンツ ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 4rem 2rem 6rem;
+  }
+
+  /* ── ページタイトル ── */
+  .page-hero {
+    margin-bottom: 3.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .page-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+
+  .page-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    letter-spacing: 0.06em;
+    line-height: 1;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .page-updated {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+  }
+
+  /* ── セクション ── */
+  .section {
+    margin-bottom: 3rem;
+  }
+
+  .section-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .section p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.8rem;
+  }
+
+  /* ── 会社概要テーブル ── */
+  .company-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .company-table tr {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .company-table tr:first-child {
+    border-top: 1px solid var(--border);
+  }
+
+  .company-table th {
+    width: 30%;
+    padding: 1.1rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-dim);
+    text-align: left;
+    vertical-align: top;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+  }
+
+  .company-table td {
+    padding: 1.1rem 1rem;
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+
+  /* ── 利用規約・PP等 ── */
+  .legal-section {
+    margin-bottom: 2.5rem;
+    padding: 1.8rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+  }
+
+  .legal-section h3 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 1rem;
+    letter-spacing: 0.03em;
+  }
+
+  .legal-section p,
+  .legal-section li {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    margin-bottom: 0.6rem;
+    line-height: 1.9;
+  }
+
+  .legal-section ol,
+  .legal-section ul {
+    padding-left: 1.4rem;
+  }
+
+  .legal-section li {
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── お問い合わせフォーム ── */
+  .contact-form {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.88rem;
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    border-radius: 2px;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-group textarea {
+    resize: vertical;
+    min-height: 150px;
+  }
+
+  .form-group select option {
+    background: var(--surface2);
+  }
+
+  .submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    padding: 1rem 2.5rem;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    transition: all 0.2s;
+    border-radius: 2px;
+  }
+
+  .submit-btn:hover {
+    background: var(--accent2);
+    transform: translateY(-1px);
+  }
+
+  .contact-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+  }
+
+  .contact-card .icon {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-card h4 {
+    font-size: 0.78rem;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+
+  .contact-card p {
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+
+  /* ── フッター ── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 2rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── 成功メッセージ ── */
+  .success-msg {
+    display: none;
+    background: #0a2a1a;
+    border: 1px solid #1a5a3a;
+    color: #4ade80;
+    padding: 1rem 1.5rem;
+    font-size: 0.88rem;
+    border-radius: 2px;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 0 1rem; }
+    .container { padding: 2.5rem 1.2rem 4rem; }
+    .contact-info-grid { grid-template-columns: 1fr; }
+    .company-table th { width: 36%; font-size: 0.74rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">ホリエモンAIベット<span>BETA</span></div>
+</header>
+
+<nav class="tab-nav" role="tablist">
+  <button class="tab-btn active" onclick="showPage('company')" role="tab">会社概要</button>
+  <button class="tab-btn" onclick="showPage('terms')" role="tab">利用規約</button>
+  <button class="tab-btn" onclick="showPage('privacy')" role="tab">プライバシーポリシー</button>
+  <button class="tab-btn" onclick="showPage('tokusho')" role="tab">特商法に基づく表記</button>
+  <button class="tab-btn" onclick="showPage('contact')" role="tab">お問い合わせ</button>
+</nav>
+
+<!-- ─────────────── 会社概要 ─────────────── -->
+<div id="company" class="page active">
+  <div class="container">
+    <div class="page-hero">
+      <div class="page-label">About Us</div>
+      <h1 class="page-title">会社概要</h1>
+      <p class="page-updated">最終更新：2025年6月</p>
+    </div>
+
+    <div class="section">
+      <div class="section-title">基本情報</div>
+      <table class="company-table">
+        <tr><th>会社名</th><td>ホリエモンAI学校株式会社</td></tr>
+        <tr><th>代表取締役CEO</th><td>荒木 賢二郎</td></tr>
+        <tr><th>設立</th><td>2024年3月6日</td></tr>
+        <tr><th>資本金</th><td>100万円</td></tr>
+        <tr><th>所在地</th><td>〒160-0022<br>東京都新宿区新宿4-3-15<br>レイフラット新宿B棟3F</td></tr>
+        <tr><th>事業内容</th><td>
+          オンライン研修の運営・オンラインスクール・セミナー・講演<br>
+          AI人材育成に関する事業全般<br>
+          ソーシャルベッティングサービス「ホリエモンAIベット」の運営
+        </td></tr>
+        <tr><th>URL</th><td><a href="https://horiemon.ai/" style="color:var(--accent);">https://horiemon.ai/</a></td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">サービス概要</div>
+      <div class="legal-section">
+        <h3>ホリエモンAIベットとは</h3>
+        <p>「ホリエモンAIベット」は、実際のお金を賭けることなく、スポーツや各種イベントの試合結果・勝敗をみんなで予想し合いながら楽しむソーシャルベッティングサービスです。AIによる予想支援機能やユーザー同士のランキング・コミュニティ機能を提供します。</p>
+        <p>本サービスはギャンブルや賭博を目的としたものではなく、エンターテインメント・コミュニティの形成を目的としています。</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── 利用規約 ─────────────── -->
+<div id="terms" class="page">
+  <div class="container">
+    <div class="page-hero">
+      <div class="page-label">Terms of Service</div>
+      <h1 class="page-title">利用規約</h1>
+      <p class="page-updated">最終更新：2025年6月</p>
+    </div>
+
+    <div class="legal-section">
+      <h3>第1条（適用）</h3>
+      <p>本規約は、ホリエモンAI学校株式会社（以下「当社」）が提供するソーシャルベッティングサービス「ホリエモンAIベット」（以下「本サービス」）の利用に関する条件を定めるものです。ユーザーは本規約に同意の上、本サービスをご利用ください。</p>
+    </div>
+
+    <div class="legal-section">
+      <h3>第2条（定義）</h3>
+      <ol>
+        <li>「ユーザー」とは、本サービスに登録した個人または法人をいいます。</li>
+        <li>「ソーシャルベッティング」とは、実際の金銭を賭けることなく、試合・イベント等の結果を予想し楽しむエンターテインメント機能をいいます。</li>
+        <li>「仮想ポイント」とは、本サービス内で使用するポイントであり、現金・金券等との交換はできません。</li>
+      </ol>
+    </div>
+
+    <div class="legal-section">
+      <h3>第3条（禁止事項）</h3>
+      <p>ユーザーは以下の行為を行ってはなりません。</p>
+      <ol>
+        <li>実際の金銭を賭ける行為、または第三者と金銭のやり取りを行う行為</li>
+        <li>他のユーザーへの誹謗中傷・ハラスメント行為</li>
+        <li>不正アクセス・改ざん・クラッキング等のシステム攻撃行為</li>
+        <li>虚偽の情報を登録・投稿する行為</li>
+        <li>18歳未満の方の本サービス利用（有料プランへの登録）</li>
+        <li>法令または公序良俗に反する行為</li>
+        <li>当社または第三者の知的財産権・肖像権・プライバシーを侵害する行為</li>
+        <li>商業目的での無断利用・スパム行為</li>
+      </ol>
+    </div>
+
+    <div class="legal-section">
+      <h3>第4条（サービスの変更・停止）</h3>
+      <p>当社は、ユーザーへの事前通知なく、本サービスの内容を変更・追加・停止することがあります。これによりユーザーに損害が生じた場合も、当社は一切の責任を負いません。</p>
+    </div>
+
+    <div class="legal-section">
+      <h3>第5条（免責事項）</h3>
+      <ol>
+        <li>本サービスはエンターテインメント目的のソーシャルベッティングであり、ギャンブル・賭博を推奨するものではありません。</li>
+        <li>AIによる予想情報は参考情報であり、その正確性・的中を保証するものではありません。</li>
+        <li>天災・通信障害・システム障害等の不可抗力によるサービス停止について、当社は責任を負いません。</li>
+      </ol>
+    </div>
+
+    <div class="legal-section">
+      <h3>第6条（退会・アカウント削除）</h3>
+      <p>ユーザーはいつでも退会申請が可能です。退会に伴い、仮想ポイント・予想履歴等のデータは削除されます。有料プラン加入中の場合、残存期間分の返金は行いません（別途定める返金ポリシーを除く）。</p>
+    </div>
+
+    <div class="legal-section">
+      <h3>第7条（準拠法・管轄裁判所）</h3>
+      <p>本規約は日本法に準拠し、本サービスに関する紛争は東京地方裁判所を第一審の専属管轄裁判所とします。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── プライバシーポリシー ─────────────── -->
+<div id="privacy" class="page">
+  <div class="container">
+    <div class="page-hero">
+      <div class="page-label">Privacy Policy</div>
+      <h1 class="page-title">プライバシーポリシー</h1>
+      <p class="page-updated">最終更新：2025年6月</p>
+    </div>
+
+    <div class="legal-section">
+      <h3>第1条（取得する個人情報）</h3>
+      <p>当社は、本サービスの提供にあたり、以下の個人情報を取得します。</p>
+      <ul>
+        <li>氏名・ニックネーム</li>
+        <li>メールアドレス</li>
+        <li>決済情報（クレジットカード番号等は決済代行会社が管理し、当社は保有しません）</li>
+        <li>サービス利用履歴（予想履歴・ポイント履歴・ログイン履歴等）</li>
+        <li>端末情報・IPアドレス・Cookie情報</li>
+      </ul>
+    </div>
+
+    <div class="legal-section">
+      <h3>第2条（利用目的）</h3>
+      <ol>
+        <li>本サービスの提供・運営・改善</li>
+        <li>ユーザーサポート・お問い合わせへの対応</li>
+        <li>サービスに関するお知らせ・マーケティング情報の配信（同意がある場合）</li>
+        <li>利用規約違反等の調査・対応</li>
+        <li>統計データの作成（個人を特定しない形式）</li>
+      </ol>
+    </div>
+
+    <div class="legal-section">
+      <h3>第3条（第三者提供）</h3>
+      <p>当社は、以下の場合を除き、ユーザーの個人情報を第三者に提供しません。</p>
+      <ul>
+        <li>ユーザーご本人の同意がある場合</li>
+        <li>法令に基づく場合</li>
+        <li>人の生命・身体・財産の保護のために必要な場合</li>
+        <li>業務委託先への提供（守秘義務契約を締結した場合に限る）</li>
+      </ul>
+    </div>
+
+    <div class="legal-section">
+      <h3>第4条（Cookieの利用）</h3>
+      <p>本サービスはCookieおよび類似技術を使用します。ユーザーはブラウザ設定によりCookieを無効化できますが、一部機能が利用できなくなる場合があります。また、Google Analytics等の解析ツールを利用しており、収集データはGoogleのプライバシーポリシーに従い管理されます。</p>
+    </div>
+
+    <div class="legal-section">
+      <h3>第5条（個人情報の開示・訂正・削除）</h3>
+      <p>ユーザーは当社に対し、保有する個人情報の開示・訂正・削除を請求できます。請求はお問い合わせフォームよりご連絡ください。ご本人確認の上、合理的な期間内に対応します。</p>
+    </div>
+
+    <div class="legal-section">
+      <h3>第6条（個人情報保護管理者）</h3>
+      <p>会社名：ホリエモンAI学校株式会社<br>
+      代表者：荒木 賢二郎<br>
+      所在地：東京都新宿区新宿4-3-15 レイフラット新宿B棟3F</p>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── 特商法 ─────────────── -->
+<div id="tokusho" class="page">
+  <div class="container">
+    <div class="page-hero">
+      <div class="page-label">Specified Commercial Transactions Act</div>
+      <h1 class="page-title">特定商取引法に基づく表記</h1>
+      <p class="page-updated">最終更新：2025年6月</p>
+    </div>
+
+    <div class="section">
+      <table class="company-table">
+        <tr>
+          <th>販売業者</th>
+          <td>ホリエモンAI学校株式会社</td>
+        </tr>
+        <tr>
+          <th>代表責任者</th>
+          <td>荒木 賢二郎</td>
+        </tr>
+        <tr>
+          <th>所在地</th>
+          <td>〒160-0022<br>東京都新宿区新宿4-3-15<br>レイフラット新宿B棟3F<br><small style="color:var(--text-dim)">※請求があった場合は遅滞なく開示します</small></td>
+        </tr>
+        <tr>
+          <th>お問い合わせ</th>
+          <td>本ページ「お問い合わせ」タブよりご連絡ください<br><small style="color:var(--text-dim)">（電話番号は請求があった場合に開示します）</small></td>
+        </tr>
+        <tr>
+          <th>販売価格</th>
+          <td>各プランページに表示する金額（税込）<br>※無料プランあり</td>
+        </tr>
+        <tr>
+          <th>商品・サービス代金以外の必要料金</th>
+          <td>なし（通信費・端末費用はユーザー負担）</td>
+        </tr>
+        <tr>
+          <th>支払方法</th>
+          <td>クレジットカード（VISA・Mastercard・JCB・AMEX）<br>その他、サービス内で表示する決済方法</td>
+        </tr>
+        <tr>
+          <th>支払時期</th>
+          <td>月額プラン：申込時に初回課金、以降毎月自動更新<br>年額プラン：申込時に一括課金</td>
+        </tr>
+        <tr>
+          <th>サービス提供時期</th>
+          <td>決済完了後、即時</td>
+        </tr>
+        <tr>
+          <th>返品・キャンセルについて</th>
+          <td>デジタルコンテンツの性質上、決済完了後の返金は原則承っておりません。<br>ただし、法令に定める場合または当社が別途認める場合はこの限りではありません。<br>月額プランは次回更新日の前日までに解約手続きを行うことで、次回以降の課金を停止できます。</td>
+        </tr>
+        <tr>
+          <th>動作環境</th>
+          <td>最新のChrome・Safari・Firefox等の主要ブラウザ（スマートフォン対応）</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ─────────────── お問い合わせ ─────────────── -->
+<div id="contact" class="page">
+  <div class="container">
+    <div class="page-hero">
+      <div class="page-label">Contact</div>
+      <h1 class="page-title">お問い合わせ</h1>
+      <p class="page-updated">通常2営業日以内にご返信します</p>
+    </div>
+
+    <div class="contact-info-grid">
+      <div class="contact-card">
+        <div class="icon">🏢</div>
+        <h4>所在地</h4>
+        <p>東京都新宿区新宿4-3-15<br>レイフラット新宿B棟3F</p>
+      </div>
+      <div class="contact-card">
+        <div class="icon">⏱</div>
+        <h4>対応時間</h4>
+        <p>平日 10:00〜18:00<br>（土日祝を除く）</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <div class="form-group">
+        <label>お名前 *</label>
+        <input type="text" placeholder="山田 太郎">
+      </div>
+      <div class="form-group">
+        <label>メールアドレス *</label>
+        <input type="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>お問い合わせ種別 *</label>
+        <select>
+          <option value="">選択してください</option>
+          <option>サービスについて</option>
+          <option>料金・プランについて</option>
+          <option>アカウント・ログインについて</option>
+          <option>プライバシー・個人情報について</option>
+          <option>不具合・バグの報告</option>
+          <option>ビジネス・取材のご依頼</option>
+          <option>その他</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>お問い合わせ内容 *</label>
+        <textarea placeholder="お問い合わせ内容をご記入ください。&#10;できるだけ詳しくお書きいただくと、スムーズに対応できます。"></textarea>
+      </div>
+      <div>
+        <button class="submit-btn" onclick="handleSubmit()">
+          送信する →
+        </button>
+        <div class="success-msg" id="successMsg">
+          ✅ お問い合わせを受け付けました。2営業日以内にご返信いたします。
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 ホリエモンAI学校株式会社 / ホリエモンAIベット. All Rights Reserved.
+</footer>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.currentTarget.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleSubmit() {
+    const msg = document.getElementById('successMsg');
+    msg.style.display = 'block';
+    setTimeout(() => msg.style.display = 'none', 5000);
+  }
+</script>
+</body>
+</html>
